@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Task Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Smart Task Analyzer</h1>
+        <p class="subtitle">Prioritize smarter — get recommended tasks for today.</p>
+      </div>
+      <div class="controls">
+        <select id="strategySelect">
+          <option value="smart" selected>Smart Balance</option>
+          <option value="fastest">Fastest Wins</option>
+          <option value="impact">High Impact</option>
+          <option value="deadline">Deadline Driven</option>
+        </select>
+        <button id="analyzeBtn">Analyze Tasks</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="left">
+        <h2>Input Tasks</h2>
+        <form id="taskForm">
+          <label>Single Task Entry</label>
+          <input type="text" id="title" placeholder="Title" />
+          <div class="row">
+            <input type="date" id="due_date" />
+            <input type="number" id="estimated_hours" placeholder="Estimated Hours" min="0" />
+            <input type="number" id="importance" placeholder="Importance (1-10)" min="1" max="10" />
+          </div>
+          <input type="text" id="dependencies" placeholder="Dependencies (IDs, comma separated)" />
+          <button type="button" id="addTaskBtn">Add Task to List</button>
+        </form>
+
+        <h3>Bulk / Paste JSON</h3>
+        <textarea id="bulkInput" placeholder='Paste JSON array of tasks here. Example: [{"id":1,"title":"Fix","due_date":"2025-12-01","estimated_hours":2,"importance":8}]'></textarea>
+        <div class="list-area">
+          <h4>Tasks To Analyze</h4>
+          <ul id="taskList"></ul>
+          <div class="small">Tip: provide "id" for dependencies to link tasks.</div>
+        </div>
+      </section>
+
+      <section class="right">
+        <h2>Results</h2>
+        <div id="loading" class="hidden">Analyzing...</div>
+        <div id="results"></div>
+
+        <h3>Top Suggestions</h3>
+        <div id="suggestions"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Built for Technical Assessment | Django + Vanilla JS</small>
+    </footer>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
